@@ -38,6 +38,7 @@ public sealed partial class StainVisualsSystem : EntitySystem
     private const float QuarterTurn = 0.25f;
 
     private static readonly ProtoId<ShaderPrototype> DisplacedDraw = "DisplacedDraw";
+    private static readonly ProtoId<ShaderPrototype> BodyFitDisplacedDraw = "BodyFitDisplacedDraw"; // Erida edit
     private static readonly Color UvColor = Color.FromHex("#9CF4FF");
 
     private static readonly TimeSpan SyncInterval = TimeSpan.FromSeconds(0.5);
@@ -565,7 +566,10 @@ public sealed partial class StainVisualsSystem : EntitySystem
         instance.SetParameter(SizeParameter, (float) size);
         instance.SetParameter(GrainParameter, fit.Grain * size / EyeManager.PixelsPerMeter);
         instance.SetParameter(TurnParameter, GetTurn(layer, GetFacing(owner)));
-        instance.SetParameter(DisplacedParameter, layer.ShaderPrototype == DisplacedDraw ? 1f : 0f);
+        // Erida start
+        instance.SetParameter(DisplacedParameter,
+            layer.ShaderPrototype == DisplacedDraw || layer.ShaderPrototype == BodyFitDisplacedDraw ? 1f : 0f);
+        // Erida end
         owner.Comp.LayerSetShader(index, instance, kind.Shader);
     }
 
