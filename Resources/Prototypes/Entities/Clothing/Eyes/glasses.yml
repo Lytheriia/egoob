@@ -87,13 +87,13 @@
   parent: ClothingEyesBase
   id: ClothingEyesGlasses
   name: glasses
-  description: Upon closer inspection, you realize these lenses are infact made of plastic. # Goobstation
+  description: A pair of plain glasses with prescription lenses. # Erida edit
   components:
   - type: Sprite
     sprite: _Erida/Clothing/Eyes/Glasses/glasses.rsi
   - type: Clothing
     sprite: _Erida/Clothing/Eyes/Glasses/glasses.rsi
- # - type: VisionCorrection - Goobstation
+  - type: VisionCorrection # Erida edit
   - type: Tag
     tags:
     - HamsterWearable
