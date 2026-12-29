@@ -160,33 +160,37 @@
 - type: particleEffect
   id: ShowerSteam
   renderLayer: 6
+  # Erida start
   sprite:
-    sprite: _Goobstation/Effects/splatter_particles.rsi
+    sprite: _Erida/Effects/shower_steam.rsi
     state: steam
-  startColor: "#EEF6FFFF"
-  endColor: "#EEF6FFFF"
+  startColor: "#F6FAFFFF"
+  endColor: "#FFFFFFFF"
   alphaOverLifetime:
   - time: 0.0
     value: 0.0
   - time: 0.2
-    value: 0.3
+    value: 0.36
+  - time: 0.55
+    value: 0.24
   - time: 1.0
     value: 0.0
   sizeOverLifetime:
   - time: 0.0
     value: 1.0
   - time: 1.0
-    value: 3.2
+    value: 2.85
   lifetime: 2.2
   lifetimeVariance: 0.5
-  speed: 0.22
+  speed: 0.46
   speedVariance: 0.08
   drag: 0.4
   noiseStrength: 0.18
   noiseFrequency: 0.6
-  particleSize: 1.2
-  emissionRate: 5
-  maxCount: 14
+  particleSize: 0.34
+  emissionRate: 8
+  maxCount: 22
+  # Erida end
   spreadAngle: 80
   startRotationVariance: 180
   rotationSpeedVariance: 20
